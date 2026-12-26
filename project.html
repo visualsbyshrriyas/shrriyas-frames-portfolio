@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project Detail — Shrriyas</title>
+  <meta name="description" content="Project view by Shrriyas.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23111212'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' fill='%2336c5f0' font-family='monospace' font-weight='700' font-size='36'%3ES%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css?v=20261226g">
+</head>
+<body data-page="project">
+  <div class="paper-grid" aria-hidden="true"></div>
+  <header id="site-header"></header>
+
+  <div class="page-shell">
+    <main class="page-main" id="project-root">
+      <div>
+        <div id="top-ruler"></div>
+        <section class="container" style="padding-top:56px;" id="project-hero"></section>
+      </div>
+      <section class="container" id="project-gallery-section"></section>
+      <section class="container" id="project-process-section"></section>
+      <section class="container" id="project-tools-section"></section>
+      <section class="container" id="project-nav-section"></section>
+    </main>
+
+    <footer id="site-footer"></footer>
+  </div>
+
+  <script src="data.js?v=20261226e"></script>
+  <script src="site.js?v=20261226g"></script>
+  <script>
+    (() => {
+      const D = window.PORTFOLIO_DATA;
+      const UI = window.SiteUI;
+      const allWorks = D.getAllWorks();
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get("id");
+      const idx = Math.max(0, allWorks.findIndex((w) => w.id === id));
+      const work = allWorks[idx] || allWorks[0];
+      const prev = allWorks[(idx - 1 + allWorks.length) % allWorks.length];
+      const next = allWorks[(idx + 1) % allWorks.length];
+
+      const isPoster = work.categoryId === "poster-design";
+      const isPhoto = work.categoryId === "photography";
+      document.title = `${work.title} — Works — ${D.profile.name}`;
+
+      document.getElementById("project-hero").innerHTML = `
+        <div style="display:flex;flex-direction:column;gap:40px;">
+          <a class="detail-back" href="works.html?category=${encodeURIComponent(work.categoryId)}">← Back to Works</a>
+
+          <div class="detail-header">
+            ${
+              isPoster
+                ? ""
+                : `<div class="detail-meta-row">
+                    <span class="tag-chip" style="background:${UI.esc(work.accent)};color:${work.accent === "#111212" ? "#fff" : "#111212"};">${UI.esc(work.category)}</span>
+                    ${work.subType ? `<span class="tag-chip">${UI.esc(work.subType)}</span>` : ""}
+                    ${work.year ? `<span class="tag-chip">${UI.esc(work.year)}</span>` : ""}
+                  </div>`
+            }
+            <h1 class="display-lg">${UI.esc(work.title)}</h1>
+            ${!isPoster && work.fullDescription ? `<p class="detail-desc">${UI.esc(work.fullDescription)}</p>` : ""}
+          </div>
+
+          <div class="folder-card reveal" style="${isPoster ? "max-width:960px;" : isPhoto ? "max-width:720px;" : ""}">
+            <div class="folder-head">
+              <div class="folder-tab">
+                <span class="folder-dot" style="background:${UI.esc(work.accent)};"></span>
+                <span class="folder-tab-label">${UI.esc(work.title)}</span>
+              </div>
+              <div class="folder-curve"></div>
+            </div>
+            <div class="folder-body">
+              ${
+                (isPoster || isPhoto) && work.thumbnail
+                  ? `<div class="poster-media-wrap">
+                      <img src="${UI.esc(work.thumbnail)}" alt="${UI.esc(work.title)}">
+                    </div>`
+                  : UI.createMediaSlotHTML({
+                      src: work.thumbnail,
+                      alt: work.title,
+                      aspect: "16 / 9",
+                      tone: work.tone,
+                      objectFit: "contain",
+                      hideMeta: true,
+                      centerTitle: work.title,
+                      centerHint: "",
+                      isVideo: work.isVideo,
+                      videoUrl: work.videoUrl,
+                      modalTitle: work.title,
+                    })
+              }
+            </div>
+          </div>
+        </div>
+      `;
+
+      // Hide optional sections cleanly for numbered posters
+      const galSec = document.getElementById("project-gallery-section");
+      const procSec = document.getElementById("project-process-section");
+      const toolsSec = document.getElementById("project-tools-section");
+
+      if (isPoster) {
+        galSec.style.display = "none";
+        procSec.style.display = "none";
+        toolsSec.style.display = "none";
+      } else {
+        const gallery = work.gallery || [];
+        const colClass = gallery.length >= 3 ? "detail-gallery detail-gallery-3" : "detail-gallery";
+        galSec.innerHTML = gallery.length
+          ? `
+          <div style="display:flex;flex-direction:column;gap:28px;" class="reveal">
+            <div>
+              <span class="mono-meta">Visuals &amp; Frames</span>
+              <h2 style="font-size:clamp(28px,3vw,40px);font-weight:700;letter-spacing:-0.03em;margin-top:6px;">Additional Previews</h2>
+            </div>
+            <div class="${colClass}">
+              ${gallery
+                .map(
+                  (item, i) => `
+                  <div class="folder-card">
+                    <div class="folder-head">
+                      <div class="folder-tab" style="height:42px;min-width:120px;">
+                        <span class="folder-dot" style="background:#111212;width:8px;height:8px;"></span>
+                        <span class="folder-tab-label" style="font-size:11.5px;">0${i + 1} • ${UI.esc(item.label)}</span>
+                      </div>
+                      <div class="folder-curve" style="width:44px;height:42px;"></div>
+                    </div>
+                    <div class="folder-body" style="padding:12px;">
+                      ${UI.createMediaSlotHTML({
+                        src: item.src,
+                        alt: item.label,
+                        aspect: item.aspect || "16 / 9",
+                        tone: i % 2 === 0 ? "paper" : work.tone,
+                        hideMeta: true,
+                        centerTitle: item.label,
+                      })}
+                    </div>
+                  </div>`
+                )
+                .join("")}
+            </div>
+          </div>`
+          : "";
+
+        procSec.innerHTML =
+          work.process && work.process.length
+            ? `
+            <div style="display:flex;flex-direction:column;gap:28px;" class="reveal">
+              <div>
+                <span class="mono-meta">Workflow</span>
+                <h2 style="font-size:clamp(28px,3vw,40px);font-weight:700;letter-spacing:-0.03em;margin-top:6px;">Creative Process</h2>
+              </div>
+              <div class="process-grid">
+                ${work.process
+                  .map(
+                    (p) => `
+                    <div class="process-card">
+                      <span class="process-step">${UI.esc(p.step)}</span>
+                      <h3 style="font-size:19px;font-weight:500;letter-spacing:-0.02em;">${UI.esc(p.title)}</h3>
+                      <p style="font-size:14.5px;line-height:1.5;color:#424343;">${UI.esc(p.text)}</p>
+                    </div>`
+                  )
+                  .join("")}
+              </div>
+            </div>`
+            : "";
+
+        toolsSec.innerHTML =
+          work.tools && work.tools.length
+            ? `
+            <div style="display:flex;flex-direction:column;gap:20px;padding:36px;border:1px solid var(--hairline);background:#ffffff;" class="reveal">
+              <span class="mono-meta">Craft &amp; Execution</span>
+              <h2 style="font-size:clamp(24px,2.5vw,32px);font-weight:700;letter-spacing:-0.03em;">Tools &amp; Techniques Used</h2>
+              <div class="skills-strip">
+                ${work.tools.map((t) => `<span class="skill-pill">${UI.esc(t)}</span>`).join("")}
+              </div>
+            </div>`
+            : "";
+      }
+
+      document.getElementById("project-nav-section").innerHTML = `
+        <div class="detail-nav-grid reveal">
+          <a class="detail-nav-card" href="project.html?id=${encodeURIComponent(prev.id)}">
+            <span class="mono-meta">← Previous</span>
+            <span style="font-size:22px;font-weight:500;letter-spacing:-0.02em;">${UI.esc(prev.title)}</span>
+          </a>
+          <a class="detail-nav-card detail-nav-card--next" href="project.html?id=${encodeURIComponent(next.id)}">
+            <span class="mono-meta">Next →</span>
+            <span style="font-size:22px;font-weight:500;letter-spacing:-0.02em;">${UI.esc(next.title)}</span>
+          </a>
+        </div>
+      `;
+
+      UI.bindReveals();
+    })();
+  </script>
+</body>
+</html>

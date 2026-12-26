@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About — Shrriyas</title>
+  <meta name="description" content="A little about Shrriyas — creative visual storyteller specializing in video editing, poster design, and photography.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23111212'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' fill='%2336c5f0' font-family='monospace' font-weight='700' font-size='36'%3ES%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css?v=20261226g">
+</head>
+<body data-page="about">
+  <div class="paper-grid" aria-hidden="true"></div>
+  <header id="site-header"></header>
+
+  <div class="page-shell">
+    <main class="page-main">
+      <div>
+        <div id="top-ruler"></div>
+
+        <!-- ABOUT INTRO -->
+        <section class="container" style="padding-top:64px;">
+          <div style="display:flex;flex-direction:column;gap:56px;">
+            <div>
+              <span class="mono-meta">Profile &amp; Identity</span>
+              <h1 class="display-page" style="margin-top:10px;" id="about-heading">A Little About Me</h1>
+            </div>
+
+            <div class="about-hero-grid reveal" style="align-items:center;">
+              <div id="about-portrait-slot"></div>
+              <div style="display:flex;flex-direction:column;gap:22px;">
+                <p class="about-intro" id="about-intro"></p>
+                <span class="mono-label" style="margin-top:4px;">Creative Biography</span>
+                <p class="about-bio" id="about-bio"></p>
+                <div style="display:flex;flex-wrap:wrap;gap:12px;padding-top:8px;">
+                  <span class="status-pill"><span class="status-dot" aria-hidden="true"></span><span id="about-status"></span></span>
+                  <a class="btn btn-outline" href="contact.html">Say Hello</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- CREATIVE INTERESTS -->
+      <section class="container">
+        <div style="display:flex;flex-direction:column;gap:36px;" class="reveal">
+          <div class="section-head">
+            <div>
+              <span class="mono-meta">What Inspires Me</span>
+              <h2 class="display-lg" style="margin-top:8px;">Creative Interests</h2>
+            </div>
+          </div>
+          <div class="interests-grid" id="about-interests"></div>
+        </div>
+      </section>
+
+      <!-- EQUIPMENT SECTION (Creative Hardware Only — NOT editing software) -->
+      <section class="container">
+        <div style="display:flex;flex-direction:column;gap:36px;" class="reveal">
+          <div class="section-head">
+            <div>
+              <span class="mono-meta">Creative Equipment</span>
+              <h2 class="display-lg" style="margin-top:8px;">Gear &amp; Setup</h2>
+            </div>
+            <p class="body-copy section-head-copy">
+              The physical hardware devices I capture, build, and edit visuals on — kept minimal and portable.
+            </p>
+          </div>
+          <div class="equipment-grid" id="about-equipment"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- NOTE: Intentionally NO Works section or project cards inside About -->
+    <footer id="site-footer"></footer>
+  </div>
+
+  <script src="data.js?v=20261226e"></script>
+  <script src="site.js?v=20261226g"></script>
+  <script>
+    (() => {
+      const D = window.PORTFOLIO_DATA;
+      const UI = window.SiteUI;
+
+      document.getElementById("about-heading").textContent = D.about.heading;
+      document.getElementById("about-intro").textContent = D.about.intro;
+      document.getElementById("about-bio").textContent = D.about.biography;
+      document.getElementById("about-status").textContent = D.profile.availability;
+
+      // Personal portrait (only image on About page, clean 4:3 rectangular frame)
+      document.getElementById("about-portrait-slot").innerHTML = `
+        <div class="folder-card">
+          <div class="folder-head">
+            <div class="folder-tab">
+              <span class="folder-dot" style="background:#36c5f0;"></span>
+              <span class="folder-tab-label">Personal Portrait</span>
+            </div>
+            <div class="folder-curve"></div>
+          </div>
+          <div class="folder-body">
+            ${UI.createMediaSlotHTML({
+              src: D.about.personalImage,
+              alt: D.profile.name + " personal portrait",
+              aspect: "4 / 3",
+              tone: "dark",
+              objectPosition: D.about.personalImagePosition || "50% 50%",
+              hideMeta: true,
+            })}
+          </div>
+        </div>
+      `;
+
+      // Interests
+      document.getElementById("about-interests").innerHTML = D.about.interests
+        .map(
+          (item, i) => `
+          <div class="interest-card">
+            <span class="mono-meta">0${i + 1}</span>
+            <h3 class="interest-title">${UI.esc(item.title)}</h3>
+            <p class="interest-note">${UI.esc(item.note)}</p>
+          </div>`
+        )
+        .join("");
+
+      // Equipment cards (hardware only)
+      document.getElementById("about-equipment").innerHTML = D.about.equipment
+        .map(
+          (eq) => `
+          <div class="equipment-card">
+            <span class="mono-label" style="color:#36c5f0;">${UI.esc(eq.type)}</span>
+            <h3 class="equipment-name">${UI.esc(eq.label)}</h3>
+            <p class="equipment-role">${UI.esc(eq.role)}</p>
+          </div>`
+        )
+        .join("");
+
+      UI.bindReveals();
+    })();
+  </script>
+</body>
+</html>

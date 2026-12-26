@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Services — What I Do — Shrriyas</title>
+  <meta name="description" content="Creative skills by Shrriyas: video editing, cinematic editing, poster design, graphic design, photography, color grading, motion graphics, and storytelling.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23111212'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' fill='%2336c5f0' font-family='monospace' font-weight='700' font-size='36'%3ES%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css?v=20261226g">
+</head>
+<body data-page="services">
+  <div class="paper-grid" aria-hidden="true"></div>
+  <header id="site-header"></header>
+
+  <div class="page-shell">
+    <main class="page-main">
+      <div>
+        <div id="top-ruler"></div>
+
+        <!-- WHAT I DO -->
+        <section class="container" style="padding-top:64px;">
+          <div style="display:flex;flex-direction:column;gap:48px;">
+            <div class="section-head">
+              <div>
+                <span class="mono-meta">Creative Skills &amp; Craft</span>
+                <h1 class="display-page" style="margin-top:8px;" id="skills-heading">What I Do</h1>
+              </div>
+              <p class="body-copy section-head-copy" id="skills-intro"></p>
+            </div>
+
+            <div class="skills-grid reveal" id="skills-grid"></div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:28px 32px;background:var(--surface);border:1px solid var(--hairline);" class="reveal">
+              <div>
+                <span class="mono-meta">Next Step</span>
+                <p style="font-size:22px;font-weight:500;letter-spacing:-0.02em;margin-top:4px;">Have an idea that fits these skills?</p>
+              </div>
+              <div style="display:flex;gap:12px;flex-wrap:wrap;">
+                <a class="btn btn-outline" href="works.html">View Works</a>
+                <a class="btn btn-primary" href="contact.html">Contact Me</a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer id="site-footer"></footer>
+  </div>
+
+  <script src="data.js?v=20261226e"></script>
+  <script src="site.js?v=20261226g"></script>
+  <script>
+    (() => {
+      const D = window.PORTFOLIO_DATA;
+      const UI = window.SiteUI;
+
+      document.getElementById("skills-heading").textContent = D.skillsHeading;
+      document.getElementById("skills-intro").textContent = D.skillsIntro;
+
+      document.getElementById("skills-grid").innerHTML = D.skills
+        .map(
+          (skill) => `
+          <div class="skill-cell" data-accent="${UI.esc(skill.accent)}">
+            <div class="skill-top">
+              <span class="mono-meta">${UI.esc(skill.index)}</span>
+              <span class="tag-chip">${UI.esc(skill.category)}</span>
+            </div>
+            <div>
+              <h2 class="skill-name">${UI.esc(skill.name)}</h2>
+              <p class="skill-desc">${UI.esc(skill.description)}</p>
+            </div>
+          </div>`
+        )
+        .join("");
+
+      UI.bindReveals();
+    })();
+  </script>
+</body>
+</html>

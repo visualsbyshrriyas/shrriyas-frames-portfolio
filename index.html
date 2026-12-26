@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shrriyas — Video Editor, Poster Designer &amp; Photographer</title>
+  <meta name="description" content="Turning ideas into engaging visuals through cinematic editing, creative designs and photography.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23111212'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' fill='%2336c5f0' font-family='monospace' font-weight='700' font-size='36'%3ES%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css?v=20261226g">
+</head>
+<body data-page="home">
+  <div class="paper-grid" aria-hidden="true"></div>
+  <header id="site-header"></header>
+
+  <div class="page-shell">
+    <main class="page-main">
+      <div>
+        <div id="top-ruler"></div>
+
+        <!-- PLAYFUL NUDGE HERO (Matched to reference video) -->
+        <section class="nudge-hero" id="nudge-hero" aria-label="Introduction">
+          <!-- Interactive difference invert orb & drag-selection marquee -->
+          <div class="hero-diff-orb" id="hero-diff-orb" aria-hidden="true"></div>
+          <div class="diff-marquee" id="diff-marquee" aria-hidden="true"></div>
+
+          <!-- Floating teardrop avatar chat pins (expand on hover like the video!) -->
+          <div class="float-avatar-pin float-avatar-pin--left" data-parallax="18" aria-label="Greeting bubble">
+            <div class="float-avatar-circle" id="hero-pin-left-avatar">S</div>
+            <span class="float-avatar-msg">hey! welcome in</span>
+          </div>
+
+          <div class="float-avatar-pin float-avatar-pin--right" data-parallax="-20" aria-label="Greeting bubble">
+            <div class="float-avatar-circle" id="hero-pin-right-avatar">S</div>
+            <span class="float-avatar-msg">Hello my friends</span>
+          </div>
+
+          <!-- Live clock readout centered at top -->
+          <div class="hero-clock" id="hero-clock">--:--:-- --</div>
+
+          <!-- Central hero composition -->
+          <div class="hero-stage">
+            <div class="hero-myname">
+              my name is
+              <svg viewBox="0 0 180 14" fill="none" stroke="#111212" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+                <path d="M6 7 C52 2, 128 3, 174 6"/>
+                <path d="M22 11 C74 8, 122 8, 162 10"/>
+              </svg>
+            </div>
+
+            <!-- Fixed-height slot keeps surrounding hero steady during circle -> rectangle morph -->
+            <div class="hero-name-slot">
+              <div class="hero-name-box" id="hero-name-box" data-parallax="10" tabindex="0" role="region" aria-label="Shrriyas">
+                <span class="sel-corner sel-corner--tl" aria-hidden="true"></span>
+                <span class="sel-corner sel-corner--tr" aria-hidden="true"></span>
+                <span class="sel-corner sel-corner--bl" aria-hidden="true"></span>
+                <span class="sel-corner sel-corner--br" aria-hidden="true"></span>
+
+                <!-- Angled pastel tape stickers overlapping top corners -->
+                <span class="hero-tape hero-tape--mint" data-parallax="-14">VIDEO EDITOR</span>
+                <span class="hero-tape hero-tape--yellow" data-parallax="16">POSTER DESIGNER</span>
+
+                <h1 class="hero-name-title" id="hero-name-title">SHRRIYAS</h1>
+              </div>
+            </div>
+
+            <!-- Availability status -->
+            <div class="hero-avail-line">
+              <span class="hero-avail-dot" aria-hidden="true"></span>
+              <span id="hero-availability">AVAILABLE FOR CREATIVE PROJECTS</span>
+            </div>
+
+            <!-- Playful centered intro line with inline rotating glyphs -->
+            <p class="hero-intro-line">
+              Beyond Frames.
+              <span class="inline-glyph inline-glyph--rings" aria-hidden="true">
+                <svg viewBox="0 0 40 40" width="100%" height="100%" fill="none">
+                  <circle cx="20" cy="20" r="17" stroke="#2eb67d" stroke-width="3.2"/>
+                  <circle cx="20" cy="20" r="10.5" stroke="#2eb67d" stroke-width="2.8"/>
+                  <circle cx="20" cy="20" r="4.5" fill="#2eb67d"/>
+                </svg>
+              </span>
+              Beyond Stories.
+              <span class="inline-glyph inline-glyph--flower" aria-hidden="true">
+                <svg viewBox="0 0 40 40" width="100%" height="100%">
+                  <circle cx="20" cy="7" r="4.5" fill="#e01e5a"/>
+                  <circle cx="29.2" cy="10.8" r="4.5" fill="#e01e5a"/>
+                  <circle cx="33" cy="20" r="4.5" fill="#e01e5a"/>
+                  <circle cx="29.2" cy="29.2" r="4.5" fill="#e01e5a"/>
+                  <circle cx="20" cy="33" r="4.5" fill="#e01e5a"/>
+                  <circle cx="10.8" cy="29.2" r="4.5" fill="#e01e5a"/>
+                  <circle cx="7" cy="20" r="4.5" fill="#e01e5a"/>
+                  <circle cx="10.8" cy="10.8" r="4.5" fill="#e01e5a"/>
+                  <circle cx="20" cy="20" r="3" fill="#e01e5a"/>
+                </svg>
+              </span>
+            </p>
+
+            <div class="hero-subrole" id="hero-role">VIDEO EDITOR • POSTER DESIGNER • PHOTOGRAPHER</div>
+
+            <!-- Action buttons matching video dark button + outline button -->
+            <div class="hero-cta-row">
+              <a class="nudge-dark-cta" href="contact.html">
+                <span class="nudge-dark-cta-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M5 6l6 6-6 6M13 6l6 6-6 6" fill="none" stroke="#111212" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <span>Let's Connect</span>
+              </a>
+              <a class="btn btn-outline" href="works.html">Explore My Works</a>
+            </div>
+          </div>
+
+          <!-- Floating pill-shaped sticker tags with little cursor arrow pointers -->
+          <div class="mobile-hero-pills">
+            <div class="float-pill-wrap float-pill-wrap--left" data-parallax="22">
+              <span class="float-pill float-pill--yellow">PHOTOGRAPHER</span>
+              <svg class="float-arrow-svg" viewBox="0 0 28 28" aria-hidden="true">
+                <path d="M4 11 L24 4 L15 24 L12 15 Z" fill="#f6bd41" stroke="#111212" stroke-width="2" stroke-linejoin="round"/>
+              </svg>
+            </div>
+
+            <div class="float-pill-wrap float-pill-wrap--right" data-parallax="-24">
+              <svg class="float-arrow-svg" viewBox="0 0 28 28" aria-hidden="true">
+                <path d="M24 11 L4 4 L13 24 L16 15 Z" fill="#e82a67" stroke="#111212" stroke-width="2" stroke-linejoin="round"/>
+              </svg>
+              <span class="float-pill float-pill--pink">VISUAL STORYTELLER</span>
+            </div>
+          </div>
+
+          <span class="hero-drag-hint">Click &amp; drag anywhere on the canvas</span>
+        </section>
+      </div>
+
+      <!-- WORKS OVERVIEW (Unchanged) -->
+      <section class="container">
+        <div style="display:flex;flex-direction:column;gap:48px;">
+          <div class="section-head reveal">
+            <div>
+              <span class="mono-meta">Selected Disciplines</span>
+              <h2 class="display-lg" style="margin-top:8px;">Works</h2>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:16px;align-items:flex-start;">
+              <p class="body-copy section-head-copy">
+                Three creative disciplines — editable project slots ready to hold your own videos, posters, and photographs.
+              </p>
+              <a class="btn btn-dark" href="works.html">Explore All Works</a>
+            </div>
+          </div>
+
+          <div class="home-cats-grid" id="home-cats-grid"></div>
+
+          <div class="works-grid" id="home-featured-works"></div>
+        </div>
+      </section>
+
+      <!-- WHAT I DO PREVIEW (Unchanged) -->
+      <section class="container">
+        <div style="display:flex;flex-direction:column;gap:36px;" class="reveal">
+          <div class="section-head">
+            <div>
+              <span class="mono-meta">Creative Skills</span>
+              <h2 class="display-lg" style="margin-top:8px;">What I Do</h2>
+            </div>
+            <a class="btn btn-outline" href="services.html">View All Skills</a>
+          </div>
+          <div class="skills-strip" id="home-skills-strip"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="site-footer"></footer>
+  </div>
+
+  <script src="data.js?v=20261226e"></script>
+  <script src="site.js?v=20261226g"></script>
+  <script>
+    (() => {
+      const D = window.PORTFOLIO_DATA;
+      const UI = window.SiteUI;
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      // Sync identity strings from data.js
+      document.getElementById("hero-name-title").textContent = D.profile.name.toUpperCase();
+      document.getElementById("hero-availability").textContent = D.profile.availability;
+      document.getElementById("hero-role").textContent = D.profile.title;
+
+      // Floating avatar pins (uses profileImage if set, else bold monogram)
+      ["hero-pin-left-avatar", "hero-pin-right-avatar"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.innerHTML = D.profile.profileImage
+          ? `<img src="${UI.esc(D.profile.profileImage)}" alt="${UI.esc(D.profile.name)}">`
+          : UI.esc(D.profile.monogram);
+      });
+
+      // Live digital clock (exact video detail!)
+      const clockEl = document.getElementById("hero-clock");
+      const updateClock = () => {
+        const now = new Date();
+        clockEl.textContent = now.toLocaleTimeString([], { hour: "numeric", minute: "2-digit", second: "2-digit" });
+      };
+      updateClock();
+      setInterval(updateClock, 1000);
+
+      // Subtle mouse parallax on floating hero stickers & pins
+      const hero = document.getElementById("nudge-hero");
+      const parallaxEls = Array.from(hero.querySelectorAll("[data-parallax]"));
+      const diffOrb = document.getElementById("hero-diff-orb");
+      const marquee = document.getElementById("diff-marquee");
+      const nameBox = document.getElementById("hero-name-box");
+
+      if (!reduced && window.matchMedia("(pointer: fine)").matches) {
+        let tx = 0, ty = 0, cx = 0, cy = 0;
+        let orbX = 0, orbY = 0, targetOrbX = 0, targetOrbY = 0;
+        let dragging = false, startX = 0, startY = 0;
+
+        hero.addEventListener("pointermove", (e) => {
+          const r = hero.getBoundingClientRect();
+          tx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
+          ty = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
+
+          targetOrbX = e.clientX - r.left;
+          targetOrbY = e.clientY - r.top;
+
+          if (dragging) {
+            const lx = e.clientX - r.left;
+            const ly = e.clientY - r.top;
+            const x = Math.min(startX, lx);
+            const y = Math.min(startY, ly);
+            const w = Math.abs(lx - startX);
+            const h = Math.abs(ly - startY);
+            marquee.style.left = `${x}px`;
+            marquee.style.top = `${y}px`;
+            marquee.style.width = `${w}px`;
+            marquee.style.height = `${h}px`;
+          }
+        }, { passive: true });
+
+        // Keep hover on rectangular name box clean (no circular orb)
+
+        // Interactive Figma mix-blend-mode: difference marquee drag selection (exact match to video f_03 & f_07!)
+        hero.addEventListener("pointerdown", (e) => {
+          if (e.target.closest("a, button")) return;
+          const r = hero.getBoundingClientRect();
+          dragging = true;
+          startX = e.clientX - r.left;
+          startY = e.clientY - r.top;
+          marquee.style.left = `${startX}px`;
+          marquee.style.top = `${startY}px`;
+          marquee.style.width = "0px";
+          marquee.style.height = "0px";
+          marquee.classList.add("is-active");
+          diffOrb.classList.remove("is-visible");
+        });
+
+        window.addEventListener("pointerup", () => {
+          if (!dragging) return;
+          dragging = false;
+          marquee.classList.remove("is-active");
+        });
+
+        const loop = () => {
+          cx += (tx - cx) * 0.08;
+          cy += (ty - cy) * 0.08;
+          orbX += (targetOrbX - orbX) * 0.2;
+          orbY += (targetOrbY - orbY) * 0.2;
+
+          parallaxEls.forEach((el) => {
+            const depth = parseFloat(el.dataset.parallax) || 12;
+            const px = (cx * depth).toFixed(2);
+            const py = (cy * depth).toFixed(2);
+            el.style.translate = `${px}px ${py}px`;
+          });
+
+          diffOrb.style.left = `${orbX.toFixed(1)}px`;
+          diffOrb.style.top = `${orbY.toFixed(1)}px`;
+
+          requestAnimationFrame(loop);
+        };
+        requestAnimationFrame(loop);
+      }
+
+      // Three creative discipline cards (unchanged)
+      const dotColors = ["#36c5f0", "#e01e5a", "#2eb67d"];
+      const catCounts = [
+        `${D.videos.length} Videos`,
+        `${D.posters.length} Posters`,
+        `${D.photography.length} Series`,
+      ];
+      document.getElementById("home-cats-grid").innerHTML = D.categories
+        .map(
+          (cat, i) => `
+          <a class="home-cat-card reveal" href="works.html?category=${encodeURIComponent(cat.id)}">
+            <div class="home-cat-top">
+              <span class="mono-meta">${UI.esc(cat.code)} / ${UI.esc(catCounts[i])}</span>
+              <span class="home-cat-dot" style="background:${dotColors[i % dotColors.length]};"></span>
+            </div>
+            <div>
+              <h3 class="home-cat-title">${UI.esc(cat.label)}</h3>
+              ${cat.description ? `<p style="font-size:15px;line-height:1.5;color:#424343;">${UI.esc(cat.description)}</p>` : ""}
+            </div>
+          </a>`
+        )
+        .join("");
+
+      // Home featured project cards (updated with uploaded local media — Home page only)
+      const homeFeaturedCards = [
+        {
+          id: "video-1",
+          category: "video-editing",
+          label: "VIDEO 1",
+          accent: "#36c5f0",
+          src: "./assets/media/home-video-1-thumb.png",
+          alt: "VIDEO 1 preview",
+          bg: "#000000",
+          isVideo: true,
+          videoSrc: "./assets/media/home-video-1.mp4",
+        },
+        {
+          id: "poster-1",
+          category: "poster-design",
+          label: "POSTER",
+          accent: "#e01e5a",
+          src: "./assets/media/home-poster.jpg",
+          alt: "POSTER preview",
+          bg: "#000000",
+          href: "project.html?id=poster-1",
+        },
+        {
+          id: "photo-1",
+          category: "photography",
+          label: "PORTRAIT",
+          accent: "#2eb67d",
+          src: "./assets/media/home-portrait.png",
+          alt: "PORTRAIT preview",
+          bg: "#141515",
+          href: `project.html?id=${encodeURIComponent(D.photography[0] ? D.photography[0].id : "photo-1")}`,
+        },
+      ];
+
+      const featuredHTML = homeFeaturedCards
+        .map((item) => {
+          const mediaHTML = `
+            <div class="media-slot media-slot--dark" style="aspect-ratio:16 / 10;background:${item.bg};">
+              <img src="${UI.esc(item.src)}" alt="${UI.esc(item.alt)}" loading="lazy" style="object-fit:contain;object-position:center center;background:${item.bg};">
+              ${
+                item.isVideo
+                  ? `<div class="slot-center">
+                      <span class="slot-play" aria-hidden="true" style="width:58px;height:58px;background:rgba(54,197,240,0.88);border-width:1.5px;backdrop-filter:blur(4px);box-shadow:0 8px 24px rgba(0,0,0,0.35);">${UI.ICONS.play}</span>
+                    </div>`
+                  : ""
+              }
+            </div>
+          `;
+          const innerHTML = `
+            <div class="folder-head">
+              <div class="folder-tab">
+                <span class="folder-dot" style="background:${item.accent};"></span>
+                <span class="folder-tab-label">${UI.esc(item.label)}</span>
+              </div>
+              <div class="folder-curve"></div>
+            </div>
+            <div class="folder-body">
+              ${mediaHTML}
+            </div>
+          `;
+          const wrapHTML = item.isVideo
+            ? `<button type="button" data-video-modal="true" data-video-src="${UI.esc(item.videoSrc)}" data-video-title="${UI.esc(item.label)}" aria-label="Play ${UI.esc(item.label)}" style="display:flex;flex-direction:column;width:100%;padding:0;margin:0;border:0;background:transparent;font:inherit;color:inherit;text-align:inherit;cursor:pointer;">${innerHTML}</button>`
+            : `<a href="${UI.esc(item.href)}" style="display:flex;flex-direction:column;" aria-label="${UI.esc(item.label)}">${innerHTML}</a>`;
+
+          return `
+            <article class="folder-card folder-card--interactive reveal" data-category="${UI.esc(item.category)}">
+              ${wrapHTML}
+              <h3 class="video-title-clean">${UI.esc(item.label)}</h3>
+            </article>
+          `;
+        })
+        .join("");
+      document.getElementById("home-featured-works").innerHTML = featuredHTML;
+
+      document.getElementById("home-skills-strip").innerHTML = D.skills
+        .map((s) => `<a class="skill-pill" href="services.html">${UI.esc(s.name)}</a>`)
+        .join("");
+
+      UI.bindReveals();
+    })();
+  </script>
+</body>
+</html>

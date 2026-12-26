@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Works — Shrriyas</title>
+  <meta name="description" content="Selected works in video editing, poster design, and photography by Shrriyas.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23111212'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' fill='%2336c5f0' font-family='monospace' font-weight='700' font-size='36'%3ES%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css?v=20261226g">
+</head>
+<body data-page="works">
+  <div class="paper-grid" aria-hidden="true"></div>
+  <header id="site-header"></header>
+
+  <div class="page-shell">
+    <main class="page-main">
+      <div>
+        <div id="top-ruler"></div>
+
+        <!-- WORKS HEADER & FILTERS -->
+        <section class="container" style="padding-top:64px;">
+          <div style="display:flex;flex-direction:column;gap:40px;">
+            <div class="section-head">
+              <div>
+                <span class="mono-meta">Selected Archive</span>
+                <h1 class="display-page" style="margin-top:8px;">Works</h1>
+              </div>
+              <p class="body-copy section-head-copy">
+                Organized across Video Editing, Poster Design, and Photography. Replace any placeholder with your own files inside <code>data.js</code>.
+              </p>
+            </div>
+
+            <div class="filter-bar" id="works-filter-bar" role="group" aria-label="Filter works by category"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- WORKS CATEGORY SECTIONS -->
+      <section class="container">
+        <div id="works-container" style="display:flex;flex-direction:column;gap:96px;"></div>
+      </section>
+    </main>
+
+    <footer id="site-footer"></footer>
+  </div>
+
+  <script src="data.js?v=20261226e"></script>
+  <script src="site.js?v=20261226g"></script>
+  <script>
+    (() => {
+      const D = window.PORTFOLIO_DATA;
+      const UI = window.SiteUI;
+      const params = new URLSearchParams(window.location.search);
+      let activeFilter = params.get("category") || "all";
+
+      const filterBar = document.getElementById("works-filter-bar");
+      const container = document.getElementById("works-container");
+
+      const filters = [
+        { id: "all", label: "All Works" },
+        ...D.categories.map((c) => ({ id: c.id, label: c.label })),
+      ];
+
+      function renderFilters() {
+        filterBar.innerHTML = filters
+          .map(
+            (f) =>
+              `<button type="button" class="filter-tab" data-filter="${UI.esc(f.id)}" aria-pressed="${activeFilter === f.id}">${UI.esc(f.label)}</button>`
+          )
+          .join("");
+      }
+
+      function renderWorks() {
+        const catsToShow =
+          activeFilter === "all" ? D.categories : D.categories.filter((c) => c.id === activeFilter);
+
+        container.innerHTML = catsToShow
+          .map((cat) => {
+            if (cat.id === "video-editing") {
+              return `
+                <section class="category-block" id="video-editing">
+                  <div class="category-block-header">
+                    <div class="category-block-title">
+                      <span class="category-num">${UI.esc(cat.code)}</span>
+                      <h2 class="category-name">VIDEOS</h2>
+                    </div>
+                  </div>
+                  <div class="works-grid">
+                    ${D.videos.map((v, i) => UI.createVideoCardHTML(v, i)).join("")}
+                  </div>
+                </section>
+              `;
+            }
+
+            if (cat.id === "poster-design") {
+              return `
+                <section class="category-block" id="poster-design">
+                  <div class="category-block-header">
+                    <div class="category-block-title">
+                      <span class="category-num">${UI.esc(cat.code)}</span>
+                      <h2 class="category-name">POSTER DESIGN</h2>
+                    </div>
+                  </div>
+                  <div class="poster-gallery">
+                    ${D.posters.map((p, i) => UI.createPosterCardHTML(p, i)).join("")}
+                  </div>
+                </section>
+              `;
+            }
+
+            return `
+              <section class="category-block" id="photography">
+                <div class="category-block-header">
+                  <div class="category-block-title">
+                    <span class="category-num">${UI.esc(cat.code)}</span>
+                    <h2 class="category-name">PHOTOGRAPHY</h2>
+                  </div>
+                </div>
+                <div class="works-grid photo-gallery">
+                  ${D.photography.map((w) => UI.createWorkCardHTML(w)).join("")}
+                </div>
+              </section>
+            `;
+          })
+          .join("");
+
+        UI.bindReveals();
+      }
+
+      filterBar.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-filter]");
+        if (!btn) return;
+        activeFilter = btn.dataset.filter;
+        const url = new URL(window.location.href);
+        if (activeFilter === "all") url.searchParams.delete("category");
+        else url.searchParams.set("category", activeFilter);
+        window.history.replaceState({}, "", url);
+        renderFilters();
+        renderWorks();
+      });
+
+      renderFilters();
+      renderWorks();
+    })();
+  </script>
+</body>
+</html>

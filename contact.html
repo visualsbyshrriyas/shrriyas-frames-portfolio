@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact — Shrriyas</title>
+  <meta name="description" content="Connect with Shrriyas on Instagram @shrriyas.frames for video editing, poster design, and photography.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23111212'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' fill='%2336c5f0' font-family='monospace' font-weight='700' font-size='36'%3ES%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css?v=20261226g">
+</head>
+<body data-page="contact">
+  <div class="paper-grid" aria-hidden="true"></div>
+  <header id="site-header"></header>
+
+  <div class="page-shell">
+    <main class="page-main">
+      <div>
+        <div id="top-ruler"></div>
+
+        <section class="container" style="padding-top:64px;">
+          <div style="display:flex;flex-direction:column;gap:56px;">
+            <div>
+              <span class="status-pill"><span class="status-dot" aria-hidden="true"></span><span id="contact-status"></span></span>
+              <h1 class="display-xl" style="margin-top:20px;max-width:1050px;" id="contact-heading"></h1>
+              <p class="body-copy" style="max-width:560px;margin-top:18px;" id="contact-desc"></p>
+            </div>
+
+            <div class="contact-grid reveal">
+              <div class="contact-info-list">
+                <div class="contact-info-card">
+                  <div>
+                    <span class="mono-meta">Name</span>
+                    <div class="contact-info-val" id="info-name"></div>
+                  </div>
+                  <span class="tag-chip">Creator</span>
+                </div>
+
+                <div class="contact-info-card contact-info-card--email">
+                  <div class="contact-email-lead">
+                    <span class="contact-email-icon" id="info-email-icon" aria-hidden="true"></span>
+                    <div style="min-width:0;">
+                      <span class="mono-meta">Email</span>
+                      <div class="contact-info-val">
+                        <a id="info-email-link" href="#"></a>
+                      </div>
+                    </div>
+                  </div>
+                  <a class="btn btn-outline" style="padding:10px 16px;" id="info-email-btn" href="#">Email</a>
+                </div>
+
+                <div class="contact-info-card">
+                  <div>
+                    <span class="mono-meta">Instagram</span>
+                    <div class="contact-info-val">
+                      <a id="info-ig-link" href="#" target="_blank" rel="noopener noreferrer"></a>
+                    </div>
+                  </div>
+                  <a class="btn btn-primary" style="padding:10px 16px;" id="info-ig-btn" href="#" target="_blank" rel="noopener noreferrer">Open</a>
+                </div>
+              </div>
+
+              <!-- Signature Nudge Contact Highlight Card -->
+              <div class="footer-stage" style="height:auto;min-height:360px;padding:48px 32px;flex-direction:column;gap:24px;text-align:center;">
+                <div class="footer-squiggle" aria-hidden="true" style="inset:-120px -220px;">
+                  <svg preserveAspectRatio="xMidYMid meet" viewBox="0 0 4950 2960" xmlns="http://www.w3.org/2000/svg" fill="none">
+                    <path stroke="#fea125" stroke-linecap="round" stroke-width="760"
+                      d="M327.577 2005.21C867.788 1350.28 2262.93 169.057 2618.43 336.348c444.36 209.114-1058.64 1638.062-692.69 2208.762 365.95 570.71 2474.51-1860.239 2696.7-2056.283" />
+                  </svg>
+                </div>
+                <span class="mono-label" style="position:relative;z-index:2;color:#ffffff;background:#111212;padding:6px 12px;">Let's Connect</span>
+                <div class="display-lg" style="position:relative;z-index:2;color:#ffffff;font-size:clamp(24px,3.2vw,44px);background:#111212;padding:12px 22px;border:2px solid #ffffff;" id="ig-cta-handle"></div>
+                <a class="btn btn-primary" style="position:relative;z-index:2;" id="ig-cta-btn" href="#" target="_blank" rel="noopener noreferrer">Message on Instagram</a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer id="site-footer" data-compact="true"></footer>
+  </div>
+
+  <script src="data.js?v=20261226g"></script>
+  <script src="site.js?v=20261226g"></script>
+  <script>
+    (() => {
+      const D = window.PORTFOLIO_DATA;
+      const UI = window.SiteUI;
+
+      document.getElementById("contact-status").textContent = D.profile.availability;
+      document.getElementById("contact-heading").textContent = D.contact.heading;
+      document.getElementById("contact-desc").textContent = D.contact.description;
+
+      document.getElementById("info-name").textContent = D.contact.name;
+
+      document.getElementById("info-email-icon").innerHTML = UI.ICONS.gmail;
+      const emailAddr = D.contact.email || "";
+      const emailLink = document.getElementById("info-email-link");
+      emailLink.textContent = emailAddr;
+      emailLink.href = emailAddr ? `mailto:${emailAddr}` : "#";
+      document.getElementById("info-email-btn").href = emailAddr ? `mailto:${emailAddr}` : "#";
+
+      const igHandle = `@${D.contact.instagramHandle}`;
+      const igLink = document.getElementById("info-ig-link");
+      igLink.textContent = igHandle;
+      igLink.href = D.contact.instagramUrl;
+      document.getElementById("info-ig-btn").href = D.contact.instagramUrl;
+      document.getElementById("ig-cta-handle").textContent = igHandle;
+      document.getElementById("ig-cta-btn").href = D.contact.instagramUrl;
+
+      UI.bindReveals();
+    })();
+  </script>
+</body>
+</html>
