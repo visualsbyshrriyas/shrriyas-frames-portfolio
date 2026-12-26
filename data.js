@@ -4,10 +4,10 @@
  * HOW TO ADD YOUR OWN IMAGES OR VIDEOS:
  * 1. Drop your image/video files into: assets/media/
  *    Example: assets/media/video-1.mp4, assets/media/video-1.jpg, assets/media/poster-1.jpg
- * 2. Paste those paths into `thumbnail`, `videoUrl`, `src`, `profileImage`, or `workspaceImage` below.
+ * 2. Paste those paths into `thumbnail`, `videoUrl`, `src`, or `profileImage` below.
  *    When a field is "" (empty string), a clean editable placeholder frame is displayed.
- * 3. Posters are automatically numbered sequentially (Poster 1, Poster 2, ..., Poster N).
- *    Simply add another `{ src: "./assets/media/poster-9.jpg" }` item to `posters` to add Poster 9!
+ * 3. Posters are automatically numbered sequentially (SLOT 1, SLOT 2, ..., SLOT N).
+ *    Simply add another `{ src: "./assets/media/your-poster.jpg" }` item to `posters`!
  */
 
 window.PORTFOLIO_DATA = {
@@ -23,7 +23,7 @@ window.PORTFOLIO_DATA = {
     footerTagline: "Visual Storyteller | Video Editor | Poster Designer | Photographer",
     profileImage: "",
     profileLabel: "PROFILE PORTRAIT",
-    profileHint: "Add ./assets/media/profile.jpg in data.js",
+    profileHint: "",
   },
 
   contact: {
@@ -35,8 +35,6 @@ window.PORTFOLIO_DATA = {
       "Open to creative collaborations, video editing projects, poster commissions, and photography sessions.",
     name: "Shrriyas",
     email: "visualsbyshrriyas@gmail.com",
-    instagramHandle: "shrriyas.frames",
-    instagramUrl: "https://instagram.com/shrriyas.frames",
   },
 
   about: {
@@ -47,7 +45,6 @@ window.PORTFOLIO_DATA = {
       "My work sits where rhythm, composition, and mood meet. Whether cutting a sequence to music, balancing bold type on a poster grid, or framing natural light through a lens, I focus on the small decisions that make people pause and feel something.",
     personalImage: "./assets/media/personal-portrait.png",
     personalImagePosition: "50% 50%",
-    workspaceImage: "",
     interests: [
       {
         title: "Visual Storytelling",
@@ -181,11 +178,7 @@ window.PORTFOLIO_DATA = {
 
   /**
    * VIDEO EDITING — Exactly 3 video projects (SLOT 1, SLOT 2, SLOT 3).
-   * Drop your original video & thumbnail files into assets/media/ and set `videoUrl` / `thumbnail`.
-   * Original reference links (kept here for easy replacement — NOT embedded):
-   * - SLOT 1: https://www.instagram.com/reel/Dc8sWdcJCvw/
-   * - SLOT 2: https://www.instagram.com/reel/DetoYZ8PT6V/
-   * - SLOT 3: https://www.instagram.com/reel/DcoQ1Hqh_WH/
+   * Drop your video & thumbnail files into assets/media/ and set `videoUrl` / `thumbnail`.
    */
   videos: [
     {
@@ -193,7 +186,6 @@ window.PORTFOLIO_DATA = {
       title: "SLOT 1",
       thumbnail: "./assets/media/home-video-1-thumb.png",
       videoUrl: "./assets/media/home-video-1.mp4",
-      sourceRef: "https://www.instagram.com/reel/Dc8sWdcJCvw/",
       tone: "dark",
       accent: "#36c5f0",
     },
@@ -203,7 +195,6 @@ window.PORTFOLIO_DATA = {
       thumbnail: "./assets/media/video-slot-2-thumb.png",
       videoUrl: "./assets/media/video-slot-2.mp4",
       objectPosition: "50% 38%",
-      sourceRef: "https://www.instagram.com/reel/DetoYZ8PT6V/",
       tone: "espresso",
       accent: "#fea125",
     },
@@ -212,7 +203,6 @@ window.PORTFOLIO_DATA = {
       title: "SLOT 3",
       thumbnail: "./assets/media/video-slot-3-thumb.png",
       videoUrl: "./assets/media/video-slot-3.mp4",
-      sourceRef: "https://www.instagram.com/reel/DcoQ1Hqh_WH/",
       tone: "slate",
       accent: "#2eb67d",
     },
@@ -220,21 +210,16 @@ window.PORTFOLIO_DATA = {
 
   /**
    * POSTER DESIGN — Exactly 2 poster designs (SLOT 1, SLOT 2).
-   * Drop your original poster files into assets/media/ and set `src`.
-   * Original reference links (kept here for easy replacement — NOT embedded):
-   * - SLOT 1: https://www.instagram.com/p/DcQgimdoOFO/
-   * - SLOT 2: https://www.instagram.com/p/Da5Loy1J8eY/
+   * Drop your poster files into assets/media/ and set `src`.
    */
   posters: [
     {
       src: "./assets/media/home-poster.jpg",
-      sourceRef: "https://www.instagram.com/p/DcQgimdoOFO/",
       tone: "dark",
       accent: "#e01e5a",
     },
     {
       src: "./assets/media/poster-slot-2.jpg",
-      sourceRef: "https://www.instagram.com/p/Da5Loy1J8eY/",
       tone: "slate",
       accent: "#36c5f0",
     },

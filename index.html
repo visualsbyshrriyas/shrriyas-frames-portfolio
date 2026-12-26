@@ -170,8 +170,8 @@
     <footer id="site-footer"></footer>
   </div>
 
-  <script src="data.js?v=20261226e"></script>
-  <script src="site.js?v=20261226g"></script>
+  <script src="data.js?v=20261226h"></script>
+  <script src="site.js?v=20261226h"></script>
   <script>
     (() => {
       const D = window.PORTFOLIO_DATA;
@@ -341,7 +341,7 @@
         .map((item) => {
           const mediaHTML = `
             <div class="media-slot media-slot--dark" style="aspect-ratio:16 / 10;background:${item.bg};">
-              <img src="${UI.esc(item.src)}" alt="${UI.esc(item.alt)}" loading="lazy" style="object-fit:contain;object-position:center center;background:${item.bg};">
+              <img src="${UI.esc(item.src)}" alt="${UI.esc(item.alt)}" loading="lazy" decoding="async" style="object-fit:contain;object-position:center center;background:${item.bg};">
               ${
                 item.isVideo
                   ? `<div class="slot-center">

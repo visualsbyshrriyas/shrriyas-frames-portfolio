@@ -86,7 +86,6 @@
 
         <div class="nav-right">
           ${DATA.contact.email ? `<a class="nav-circle" href="mailto:${esc(DATA.contact.email)}" title="Email Me" aria-label="Email Me">${ICONS.gmail}</a>` : ""}
-          <a class="nav-circle" href="${esc(DATA.contact.instagramUrl)}" target="_blank" rel="noopener noreferrer" title="Instagram @${esc(DATA.contact.instagramHandle)}">IG</a>
           <div class="nav-monogram" aria-hidden="true">${avatarHTML()}</div>
           <a class="nav-cta" href="contact.html" ${isContact ? 'style="background:#36c5f0;" aria-current="page"' : ""}>
             ${ICONS.heart}<span>Contact</span>
@@ -110,11 +109,10 @@
           ${ICONS.heart}<span>Contact</span>
         </a>
         <div class="mobile-drawer-foot">
-          <div style="display:flex;gap:10px;">
+          <div style="display:flex;gap:10px;align-items:center;">
             ${DATA.contact.email ? `<a class="nav-circle" href="mailto:${esc(DATA.contact.email)}" title="Email Me" aria-label="Email Me">${ICONS.gmail}</a>` : ""}
-            <a class="nav-circle" href="${esc(DATA.contact.instagramUrl)}" target="_blank" rel="noopener noreferrer" title="Instagram">IG</a>
           </div>
-          <span class="mono-meta">@${esc(DATA.contact.instagramHandle)}</span>
+          ${DATA.contact.email ? `<a class="mono-meta" href="mailto:${esc(DATA.contact.email)}" style="text-transform:none;">${esc(DATA.contact.email)}</a>` : ""}
         </div>
       </div>
     `;
@@ -230,7 +228,6 @@
           </div>
           <div class="footer-links">
             ${DATA.contact.email ? `<a class="footer-social footer-social--email" href="mailto:${esc(DATA.contact.email)}" aria-label="Email ${esc(DATA.contact.email)}">${ICONS.gmail}<span>${esc(DATA.contact.email)}</span></a>` : ""}
-            <a class="footer-social" href="${esc(DATA.contact.instagramUrl)}" target="_blank" rel="noopener noreferrer">Instagram</a>
           </div>
           <div class="footer-copy">&copy; ${year} ${esc(DATA.profile.name)}. All rights reserved.</div>
         </div>
@@ -306,7 +303,7 @@
     } = opts;
 
     const mediaInner = src
-      ? `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" style="object-fit:${esc(objectFit)};object-position:${esc(objectPosition)};">`
+      ? `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async" style="object-fit:${esc(objectFit)};object-position:${esc(objectPosition)};">`
       : "";
 
     const playBtn = isVideo
@@ -387,7 +384,7 @@
     const label = labelOverride || `SLOT ${index + 1}`;
     const mediaHTML = poster.src
       ? `<div class="poster-media-wrap">
-          <img src="${esc(poster.src)}" alt="${esc(label)}" loading="lazy">
+          <img src="${esc(poster.src)}" alt="${esc(label)}" loading="lazy" decoding="async">
         </div>`
       : createMediaSlotHTML({
           src: "",
@@ -424,7 +421,7 @@
     const label = work.title || "SLOT";
     const mediaHTML = work.thumbnail
       ? `<div class="poster-media-wrap">
-          <img src="${esc(work.thumbnail)}" alt="${esc(label)}" loading="lazy">
+          <img src="${esc(work.thumbnail)}" alt="${esc(label)}" loading="lazy" decoding="async">
         </div>`
       : createMediaSlotHTML({
           src: "",
